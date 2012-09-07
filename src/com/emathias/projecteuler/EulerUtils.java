@@ -5,8 +5,47 @@ import java.util.List;
 
 public class EulerUtils {
 	
+	public static int[] factorial(int num) {
+		
+		int[] answer = { 1 };
+		
+		for (int i = 2; i <= num; i++) {
+			int[] numArray = new int[(int) Math.log10(i) + 1];
+			for (int j = numArray.length; j > 0; j--)
+				numArray[numArray.length - j] = (int) (i / Math.pow(10, j - 1)) % 10;
+			
+			answer = multiply(answer, numArray);
+		}
+		
+		return answer;
+	}
+	
+	/**
+	 * You may get an incorrect answer unless each array slot contains exactly
+	 * one digit
+	 * 
+	 * @param n1
+	 * @param n2
+	 * @return
+	 */
 	public static int[] multiply(int[] n1, int[] n2) {
-		return null;
+		
+		int[] answer = new int[n1.length + n2.length];
+		
+		for (int i = 0; i < n1.length; i++) {
+			for (int j = 0; j < n2.length; j++) {
+				answer[i + j] += (n1[i] * n2[j]) / 10;
+				answer[i + j + 1] += (n1[i] * n2[j]) % 10;
+			}
+			for (int k = answer.length - 1; k > 0; k--) {
+				if (answer[k] > 9) {
+					answer[k - 1] += answer[k] / 10;
+					answer[k] = answer[k] % 10;
+				}
+			}
+		}
+		
+		return answer;
 	}
 	
 	public static long[] findCollatzChain(long num) {
