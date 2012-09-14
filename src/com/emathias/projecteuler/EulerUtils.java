@@ -30,6 +30,22 @@ public class EulerUtils {
 		}
 	}
 	
+	public static int factorialSmall(int num) {
+		
+		int answer = 1;
+		
+		for (int i = 2; i <= num; i++) {
+			// int[] numArray = new int[(int) Math.log10(i) + 1];
+			// for (int j = numArray.length; j > 0; j--)
+			// numArray[numArray.length - j] = (int) (i / Math.pow(10, j - 1)) %
+			// 10;
+			
+			answer = answer * i;
+		}
+		
+		return answer;
+	}
+	
 	/**
 	 * compute a factorial and return the result as separate digits
 	 * in an array of ints (this allows arbitrarily long answers)
