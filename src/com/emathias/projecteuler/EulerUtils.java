@@ -5,6 +5,37 @@ import java.util.List;
 
 public class EulerUtils {
 	
+	/**
+	 * Check the number to see if it is perfect, and return 0 if so.
+	 * If not return negative number for deficient number and
+	 * positive number for abundant number.
+	 * @param num
+	 * @return
+	 */
+	public static int isPerfect(int num) {
+		int[] factors = findFactors(num);
+		
+		int sum = 0;
+		for (int i = 0; i < factors.length; i++) {
+			sum += factors[i];
+		}
+		sum -= num;
+		
+		if (sum == num) {
+			return 0;
+		} else if (sum < num) {
+			return -1;
+		} else {
+			return 1;
+		}
+	}
+	
+	/**
+	 * compute a factorial and return the result as separate digits
+	 * in an array of ints (this allows arbitrarily long answers)
+	 * @param num
+	 * @return
+	 */
 	public static int[] factorial(int num) {
 		
 		int[] answer = { 1 };
