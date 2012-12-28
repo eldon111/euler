@@ -67,6 +67,17 @@ public class EulerUtils {
 		return answer;
 	}
 	
+	public static int[] oneDividedBy(int n, int digits) {
+		int[] answer = new int[digits];
+		int numerator = 1;
+		for (int i = 0; i < digits; i++) {
+			answer[i] = numerator / n;
+			numerator -= answer[i] * n;
+			numerator *= 10;
+		}
+		return answer;
+	}
+	
 	/**
 	 * You may get an incorrect answer unless each array slot contains exactly
 	 * one digit
