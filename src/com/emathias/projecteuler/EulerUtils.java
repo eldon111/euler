@@ -5,6 +5,17 @@ import java.util.List;
 
 public class EulerUtils {
 	
+	public static double slope(double x1, double y1, double x2, double y2) {
+		return ((y1 - y2) / (x1 - x2));
+	}
+	
+	/**
+	 * find the distance between two points
+	 */
+	public static double distance(double x1, double y1, double x2, double y2) {
+		return Math.sqrt(Math.pow(x1 - x2, 2) + Math.pow(y1 - y2, 2));
+	}
+	
 	/**
 	 * Check the number to see if it is perfect, and return 0 if so.
 	 * If not return negative number for deficient number and
@@ -151,10 +162,10 @@ public class EulerUtils {
 		return factors;
 	}
 	
-	public static boolean isPrime(double num) {
+	public static boolean isPrime(int num) {
 		
-		if (num == 2 || num == 3) {
-			return true;
+		if (num < 0 || num % 2 == 0 || num == 1) {
+			return false;
 		}
 		
 		if ((num - 1) % 6 == 0 || (num + 1) % 6 == 0) {
