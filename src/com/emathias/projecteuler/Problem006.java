@@ -1,6 +1,6 @@
 package com.emathias.projecteuler;
 
-public class Problem006 implements EulerProblem {
+public class Problem006 extends EulerProblem {
 	
 	@Override
 	public String run() {

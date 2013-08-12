@@ -11,7 +11,7 @@ public class EulerGUI {
 	}
 	
 	public void load() {
-		EulerProblem p = new Problem410();
+		EulerProblem p = new Problem026();
 		System.out.println(p.run());
 	}
 }

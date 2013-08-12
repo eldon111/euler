@@ -3,7 +3,7 @@ package com.emathias.projecteuler;
 import java.io.FileReader;
 import java.util.Scanner;
 
-public class Problem067 implements EulerProblem {
+public class Problem067 extends EulerProblem {
 	
 	@Override
 	public String run() {

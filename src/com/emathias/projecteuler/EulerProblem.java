@@ -1,9 +1,22 @@
 package com.emathias.projecteuler;
 
-public interface EulerProblem {
+public abstract class EulerProblem {
 	
 	// return answers as strings, for flexibility
-	public String run();
+	public abstract String run();
 	
-	public String name();
+	public abstract String name();
+	
+	protected long getTime() {
+		return System.nanoTime();
+	}
+	
+	protected long getTimeSince(long start) {
+		return System.nanoTime() - start;
+	}
+	
+	protected void printTimeSince(long start) {
+		System.out.println("Time: " + ((System.nanoTime() - start) / 1000000)
+				+ "ms");
+	}
 }

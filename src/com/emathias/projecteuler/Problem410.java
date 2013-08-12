@@ -4,7 +4,7 @@ package com.emathias.projecteuler;
  * @author u0159471
  * NOT FINISHED
  */
-public class Problem410 implements EulerProblem {
+public class Problem410 extends EulerProblem {
 	
 	@Override
 	public String run() {

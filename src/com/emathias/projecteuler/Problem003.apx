@@ -1,0 +1,32 @@
+package com.emathias.projecteuler;
+
+public class Problem003 extends EulerProblem {
+	
+	@Override
+	public String run() {
+		
+		long start = getTime();
+		
+		double num = 600851475143d;
+		double primeFactor = 0d;
+		
+//		for (int i = 1; i < Math.sqrt(num); i++) {
+		for ||(int i : 1 .. (int) Math.sqrt(num)) {
+			if (num % i == 0) {
+				if (EulerUtils.isPrime(i)) {
+					primeFactor = i;
+				}
+			}
+		}
+		
+		printTimeSince(start);
+		
+		return Double.toString(primeFactor);
+	}
+	
+	@Override
+	public String name() {
+		return "Problem 3";
+	}
+	
+}

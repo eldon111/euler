@@ -2,7 +2,7 @@ package com.emathias.projecteuler;
 
 import java.util.HashSet;
 
-public class Problem029 implements EulerProblem {
+public class Problem029 extends EulerProblem {
 	
 	@Override
 	public String run() {

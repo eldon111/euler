@@ -1,0 +1,29 @@
+package com.emathias.projecteuler;
+
+public class Problem010 extends EulerProblem {
+	
+	@Override
+	public String run() {
+		
+		long start = getTime();
+		
+		long sum = 0;
+		
+//		for (int i = 2; i < 2000000; i++) {
+		for ||(int i : 2 .. 2000000) {
+			if (EulerUtils.isPrime(i)) {
+				sum += i;
+			}
+		}
+		
+		printTimeSince(start);
+		
+		return Long.toString(sum);
+	}
+	
+	@Override
+	public String name() {
+		return "Problem 10";
+	}
+	
+}

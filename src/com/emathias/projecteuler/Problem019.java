@@ -4,7 +4,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
 
-public class Problem019 implements EulerProblem {
+public class Problem019 extends EulerProblem {
 	
 	@Override
 	public String run() {

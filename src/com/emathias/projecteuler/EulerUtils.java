@@ -169,12 +169,60 @@ public class EulerUtils {
 		}
 		
 		if ((num - 1) % 6 == 0 || (num + 1) % 6 == 0) {
-			for (int i = 2; i <= Math.sqrt(num); i++) {
-				if (num % i == 0) {
-					return false;
+			//for (int i = 2; i <= Math.sqrt(num); i++) {
+			{
+final int num0 = num ;
+{
+final apx . util . RangeInteger range1 = new apx . util . RangeInteger (2 , (int)Math.sqrt(num0)); final int blockcount1 = java . lang . Runtime .getRuntime ().availableProcessors (); { final java . util . List < apx . lang . gen . Branch > branches1 =new java . util . ArrayList < apx . lang . gen . Branch > ();
+final apx . lang . gen . Parallel parallelBlock1 =apx . lang . gen . Parallel .getParallelBlock ();
+{
+final apx . util . RangeInteger range7 = new apx . util . RangeInteger (0 , ((blockcount1 )- 1 ));
+final int last3 = (range7 ). max ;
+for(int block3 = (range7 ). min ;block3 <= last3 ;block3 ++ )
+{
+final int nbBlock1 = block3 ;
+{
+{
+apx . lang . gen . Branch branch1 = new apx . lang . gen . Branch (){
+public @java . lang .Override void run () throws java . lang . Throwable {
+{
+final apx . util . RangeInteger range8 = new apx . util . RangeInteger ((((range1 ). min )+ ((((range1 ). max )- ((range1 ). min )+ 1 )/ (java . lang . Runtime .getRuntime ().availableProcessors ())+ ((((range1 ). max )- ((range1 ). min )+ 1 )% (java . lang . Runtime .getRuntime ().availableProcessors ())== 0 ? 0 : 1 ))* (nbBlock1 )), (java . lang . Math . min (((range1 ). max ), ((range1 ). min )+ ((((range1 ). max )- ((range1 ). min )+ 1 )/ (java . lang . Runtime .getRuntime ().availableProcessors ())+ ((((range1 ). max )- ((range1 ). min )+ 1 )% (java . lang . Runtime .getRuntime ().availableProcessors ())== 0 ? 0 : 1 ))* ((nbBlock1 )+ 1 )- 1 )));
+final int last4 = (range8 ). max ;
+for(int block4 = (range8 ). min ;block4 <= last4 ;block4 ++ )
+{
+final int i = block4 ;
+{
+{
+{
+				if (num0 % i == 0) {
+					throw new apx . lang . gen . ReturnException (false);
 				}
 			}
-			return true;
+			}
+}
+}
+}
+}
+}
+;
+branches1 .add (branch1 );
+}
+}
+}
+}
+final apx . lang . gen . ExitStatus exitStatus1 =parallelBlock1 . run (branches1 );
+if(exitStatus1 .hasReturned ()) {
+return exitStatus1 .<Boolean >returnedValue ();
+} {
+final Throwable throwable1 =exitStatus1 .thrownException ();
+if(throwable1 !=null) {
+if(throwable1 instanceof RuntimeException ) throw (RuntimeException )throwable1 ;
+if(throwable1 instanceof Error ) throw (Error )throwable1 ;
+}
+}
+} }
+}
+return true;
 		}
 		
 		return false;

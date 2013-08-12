@@ -1,9 +1,11 @@
 package com.emathias.projecteuler;
 
-public class Problem001 implements EulerProblem {
+public class Problem001 extends EulerProblem {
 	
 	@Override
 	public String run() {
+		
+		long startTime = getTime();
 		
 		int sum = 0;
 		
@@ -15,6 +17,8 @@ public class Problem001 implements EulerProblem {
 			if (i % 3 != 0)
 				sum += i;
 		}
+		
+		printTimeSince(startTime);
 		
 		return Integer.toString(sum);
 	}

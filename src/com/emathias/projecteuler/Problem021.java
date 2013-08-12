@@ -2,7 +2,7 @@ package com.emathias.projecteuler;
 
 import java.util.HashMap;
 
-public class Problem021 implements EulerProblem {
+public class Problem021 extends EulerProblem {
 	
 	HashMap<Integer, Integer>	map	= new HashMap<Integer, Integer>(10400);
 	

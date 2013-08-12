@@ -3,7 +3,7 @@ package com.emathias.projecteuler;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Problem024 implements EulerProblem {
+public class Problem024 extends EulerProblem {
 	
 	@Override
 	public String run() {
